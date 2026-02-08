@@ -1,0 +1,64 @@
+@{
+    ViewData["Title"] = "Hacker CMD Interface";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: black;
+            color: #00FF41;
+            font-family: 'Share Tech Mono', monospace;
+            padding: 20px;
+        }
+
+        button {
+            background-color: #111;
+            color: #00FF41;
+            border: 1px solid #00FF41;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background-color: #00FF41;
+                color: black;
+            }
+
+        #output {
+            margin-top: 20px;
+            white-space: pre-wrap;
+            border: 1px solid #00FF41;
+            padding: 10px;
+            height: 400px;
+            overflow-y: scroll;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hacker CMD Interface</h1>
+    <div>
+        <button onclick="runCommand('ipconfig')">IP Config</button>
+        <button onclick="runCommand('ping google.com -n 4')">Ping Google</button>
+        <button onclick="runCommand('tracert google.com')">Trace Route</button>
+        <button onclick="runCommand('systeminfo')">System Info</button>
+    </div>
+
+    <div id="output">Output will appear here...</div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script>
+        function runCommand(cmd) {
+            $('#output').text("Running command: " + cmd + "...\n");
+            $.post('/Home/ExecuteCommand', { cmd: cmd }, function (data) {
+                $('#output').text(data.result);
+            });
+        }
+    </script>
+</body>
+</html>
